@@ -1,0 +1,32 @@
+id = "reap"
+name = "Reap Agents"
+version = "0.1.0"
+min_herdr_version = "0.7.5"
+description = "See every agent's lifecycle state and close the ones that are finished"
+platforms = ["macos", "linux"]
+
+[[panes]]
+id = "agents"
+title = "Agents"
+placement = "popup"
+width = "80%"
+height = "70%"
+command = ["./reap.py"]
+
+[[actions]]
+id = "open"
+title = "Reap: open agent list"
+description = "Open the agent list popup"
+command = ["./herdrctl.py", "plugin.pane.open", '{"plugin_id":"reap","entrypoint":"agents","focus":true}']
+
+[[actions]]
+id = "list"
+title = "Reap: list agents"
+description = "Print every agent and its lifecycle state as JSON"
+command = ["./reap.py", "--json"]
+
+[[actions]]
+id = "finished"
+title = "Reap: what is finished"
+description = "Print the agents that are safe to close, without closing anything"
+command = ["./reap.py", "--finished"]
